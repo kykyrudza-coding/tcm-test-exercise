@@ -58,3 +58,37 @@ feature/mysql-optimization
 ```txt
 feature/php-service
 ```
+
+# PHP Service Refactor
+
+## What was changed
+
+Legacy procedural PHP script was refactored into `ReportApp` class.
+
+## Features
+
+- OOP structure
+- validation of orders
+- only `paid` orders with `amount > 0` are counted
+- total paid calculation
+- valid orders count
+- average amount calculation
+- safe file writing with `LOCK_EX`
+- logging into `app.log`
+- exception handling
+
+## Run
+
+```bash
+php php/report.php
+````
+
+## Example output
+
+```txt
+Start report
+Valid orders: 2
+Total paid: 400
+Avg amount: 200
+File: php/report.txt
+```
